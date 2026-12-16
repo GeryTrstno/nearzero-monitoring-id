@@ -17,7 +17,7 @@
   var ORT_DIR = "vendor/ort-1.31.1/";
   var TESS_DIR = "vendor/tesseract-7.0.0/";
   var CONF = 0.3;
-  var LCOL = { 1: "#D0821A", 2: "#C9521A", 3: "#A1221B" };
+  var LCOL = { 1: "#F59E0B", 2: "#EA580C", 3: "#DC2626" };
 
   var E = NZ.engine = {
     CFG: CFG, ZONA: ZONA, fast: false, sound: true, src: "sim", autoSiren: true,
@@ -170,20 +170,21 @@
   };
   function stepSim(dt) { E.plates.forEach(function (p) { if (p.y > p.ty) p.y = Math.max(p.ty, p.y - 75 * dt); }); }
   function drawScene(g) {
-    g.fillStyle = "#26231F"; g.fillRect(0, 0, W, H);
-    g.fillStyle = "#3A3631"; g.fillRect(170, 0, 300, H);
-    g.strokeStyle = "#8D857A"; g.lineWidth = 2; g.setLineDash([16, 14]);
+    g.fillStyle = "#2b2220"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#403735"; g.fillRect(170, 0, 300, H);
+    g.strokeStyle = "#8d8079"; g.lineWidth = 2; g.setLineDash([16, 14]);
     g.beginPath(); g.moveTo(320, 0); g.lineTo(320, H); g.stroke(); g.setLineDash([]);
-    g.fillStyle = "#4E4237"; for (var x = 6; x < W; x += 20) g.fillRect(x, 212, 8, 112);
-    g.fillStyle = "#BDB8AE"; g.fillRect(0, 222, W, 5); g.fillRect(0, 306, W, 5);
+    g.fillStyle = "#5b4636"; for (var x = 6; x < W; x += 20) g.fillRect(x, 212, 8, 112);
+    g.fillStyle = "#c4c4c4"; g.fillRect(0, 222, W, 5); g.fillRect(0, 306, W, 5);
+    g.fillStyle = "rgba(255,255,255,.55)"; g.font = "600 12px sans-serif"; g.fillText("REL", 12, 217);
     var on = !!E.siren, flash = on && Math.floor(Date.now() / 500) % 2 === 0;
     [[150, 180], [490, 180]].forEach(function (p, i) {
-      g.fillStyle = "#DAD6CD"; g.fillRect(p[0] - 3, p[1], 6, 60);
-      g.fillStyle = on && (flash === (i === 0)) ? "#FF3B30" : "#4A2724";
+      g.fillStyle = "#e5e5e5"; g.fillRect(p[0] - 3, p[1], 6, 60);
+      g.fillStyle = on && (flash === (i === 0)) ? "#ff3b30" : "#5a2b27";
       g.beginPath(); g.arc(p[0], p[1] - 8, 8, 0, 7); g.fill();
       var len = 165;
       for (var k = 0; k < 8; k++) {
-        g.fillStyle = k % 2 ? "#FFFFFF" : "#C8231B";
+        g.fillStyle = k % 2 ? "#ffffff" : "#dc2626";
         if (on) g.fillRect(i === 0 ? p[0] + k * len / 8 : p[0] - (k + 1) * len / 8, p[1] + 14, len / 8, 8);
         else g.fillRect(p[0] - 4 + (i === 0 ? 6 : -6), p[1] - k * 9, 8, 9);
       }
@@ -191,7 +192,7 @@
     E.plates.forEach(function (p) {
       g.fillStyle = "#F4F2EC"; g.strokeStyle = "#141414"; g.lineWidth = 2;
       g.beginPath(); if (g.roundRect) g.roundRect(p.x - p.w / 2, p.y - p.h / 2, p.w, p.h, 5); else g.rect(p.x - p.w / 2, p.y - p.h / 2, p.w, p.h); g.fill(); g.stroke();
-      g.fillStyle = "#111"; g.font = "700 15px 'JetBrains Mono',ui-monospace,monospace"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillStyle = "#111"; g.font = "700 15px ui-monospace,Menlo,monospace"; g.textAlign = "center"; g.textBaseline = "middle";
       g.fillText(p.text, p.x, p.y + 1); g.textAlign = "left"; g.textBaseline = "alphabetic";
     });
   }
@@ -310,21 +311,21 @@
   };
   function drawOverlay(g, c) {
     g.save();
-    g.strokeStyle = "#F0A64A"; g.lineWidth = 2; g.setLineDash([9, 6]);
+    g.strokeStyle = "#F28C28"; g.lineWidth = 2; g.setLineDash([9, 6]);
     g.strokeRect(ZONA.x1, ZONA.y1, ZONA.x2 - ZONA.x1, ZONA.y2 - ZONA.y1); g.setLineDash([]);
-    g.font = "700 11px 'JetBrains Mono',ui-monospace,monospace"; g.fillStyle = "#F0A64A";
+    g.font = "700 11px ui-monospace,Menlo,monospace"; g.fillStyle = "#F28C28";
     g.fillText(t("hud_zone"), ZONA.x1 + 6, ZONA.y1 + 15);
     E.dets.forEach(function (b) {
       var z = inZone(b);
-      g.strokeStyle = z ? "#F0A64A" : "#7FD3A0"; g.lineWidth = 2; g.strokeRect(b.x1, b.y1, b.x2 - b.x1, b.y2 - b.y1);
-      g.fillStyle = z ? "#F0A64A" : "#7FD3A0"; g.beginPath(); g.arc((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, 4, 0, 6.283); g.fill();
-      if (b.uid == null) { g.font = "700 11px 'JetBrains Mono',monospace"; g.fillText((b.s * 100).toFixed(0) + "%", b.x1 + 2, b.y2 + 13); }
+      g.strokeStyle = z ? "#F28C28" : "#7FD3A0"; g.lineWidth = 2; g.strokeRect(b.x1, b.y1, b.x2 - b.x1, b.y2 - b.y1);
+      g.fillStyle = z ? "#F28C28" : "#7FD3A0"; g.beginPath(); g.arc((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, 4, 0, 6.283); g.fill();
+      if (b.uid == null) { g.font = "700 11px ui-monospace,Menlo,monospace"; g.fillText((b.s * 100).toFixed(0) + "%", b.x1 + 2, b.y2 + 13); }
     });
     E.tracks.forEach(function (tr) {
       if (tr.dwell <= 0 || !tr.box) return;
       var viol = tr.dwell >= c.dwell, txt = "#" + tr.id + (viol ? " " + t("hud_viol") + " " : " ") + tr.dwell.toFixed(1) + " s";
-      g.font = "700 12px 'JetBrains Mono',monospace"; var w = g.measureText(txt).width + 12;
-      g.fillStyle = viol ? "#A1221B" : "rgba(10,10,10,.78)"; g.fillRect(tr.box.x1, tr.box.y1 - 21, w, 19);
+      g.font = "700 12px ui-monospace,Menlo,monospace"; var w = g.measureText(txt).width + 12;
+      g.fillStyle = viol ? "#B91C1C" : "rgba(10,10,10,.78)"; g.fillRect(tr.box.x1, tr.box.y1 - 21, w, 19);
       g.fillStyle = "#fff"; g.fillText(txt, tr.box.x1 + 6, tr.box.y1 - 7);
     });
     g.restore();
@@ -473,19 +474,19 @@
     if (!$("lvN")) return;
     var e = E.elapsed(), c = E.cfg(), o = E.sf || A.steady(0), lv = o.status;
     var pill = $("pill");
-    if (e === null) { pill.className = "state"; $("pillText").textContent = t("st0"); }
-    else if (e < c.buffer) { pill.className = "state buf"; $("pillText").textContent = t("st1", { s: e.toFixed(0), b: c.buffer }); }
-    else { pill.className = "state act"; $("pillText").textContent = t("st2", { s: e.toFixed(0) }); }
+    if (e === null) { pill.className = "pill"; $("pillText").textContent = t("st0"); }
+    else if (e < c.buffer) { pill.className = "pill buffer"; $("pillText").textContent = t("st1", { s: e.toFixed(0), b: c.buffer }); }
+    else { pill.className = "pill aktif"; $("pillText").textContent = t("st2", { s: e.toFixed(0) }); }
     $("lvN").textContent = lv; $("lvN").className = "n" + (lv ? " l" + lv : "");
     $("lvT").textContent = t("lt" + lv);
-    $("lvS").textContent = "Stateflow · " + o.name + (E.force ? " · UJI" : "");
+    $("lvS").textContent = (e !== null && e >= c.buffer ? t("w_act", { s: e.toFixed(0) }) + " · " : "") + "Stateflow " + o.name + (E.force ? " · UJI" : "");
     setLamp("lmSp", o.speaker, LCOL[1]);
     setLamp("lmSt", o.lamp_strobo, LCOL[2]);
     setLamp("lmBz", o.buzzer_on, LCOL[3]);
-    var span = c.span, p = e === null ? 0 : Math.min(1, e / span);
-    $("sbHead").style.left = (p * 100) + "%";
-    var segs = $("sbTrack").children, cur = e === null ? -1 : e < c.buffer ? 0 : E.timeLvl;
-    for (var i = 0; i < 4; i++) segs[i].classList.toggle("on", i <= cur);
+    if ($("bufB")) {
+      $("bufB").style.width = (e === null ? 0 : Math.min(100, e / c.buffer * 100)) + "%";
+      $("bufT").textContent = (e === null ? 0 : Math.min(e, c.buffer)).toFixed(0) + " / " + c.buffer + " s";
+    }
     $("status").textContent = E.status || "";
     $("hint").textContent = E.msg || "";
     $("vtext").textContent = o.speaker ? E.voiceText || "" : "";

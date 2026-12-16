@@ -4,6 +4,8 @@ Prototipe tugas besar (Sistem Pengendalian Keselamatan Cerdas, ITS): peringatan 
 
 Deploy: lihat [PANDUAN_DEPLOY.md](PANDUAN_DEPLOY.md). Akun percobaan: `Demo` / `Testing1`.
 
+Tanpa login, pengunjung bisa membuka **Demo** (game motor 3D di perlintasan + model 3D alat) dan **Simulink**. Ruang Kontrol, Dashboard, Log, dan Tentang Kami butuh login.
+
 ## Alur data
 
 ```
@@ -34,17 +36,19 @@ Semua deteksi dan OCR berjalan di browser pengguna; server hanya menyimpan dan m
 
 | Path | Isi |
 |---|---|
-| `index.html`, `css/style.css` | Kerangka halaman dan desain (Archivo + JetBrains Mono, tema terang dan gelap, tata letak HP dengan bilah bawah) |
+| `index.html`, `css/style.css` | Kerangka halaman dan desain coklat-oranye (Poppins, tema terang dan gelap) |
 | `js/i18n.js` | Semua teks, Indonesia dan Inggris |
 | `js/core.js` | Router, login, penyimpanan log (server atau lokal), utilitas |
 | `js/engine.js` | Kamera, video, simulasi, deteksi, pelacakan, keluaran alarm |
 | `js/alarm.js` | Chart Stateflow `Alarm_Logic` + 9 skenario uji |
 | `js/plate.js` | Persiapan citra pelat untuk OCR dan perapian format pelat |
-| `js/views.js`, `js/app.js` | Halaman: Beranda, Masuk, Dasbor, Ruang kontrol, Log, Simulink, Penyiapan, Tentang |
+| `js/views.js`, `js/app.js` | Halaman: Beranda, Masuk, Dashboard, Tentang Kami, Demo, Ruang Kontrol, Log & Bukti, Simulink |
+| `js/game3d.js` | Game motor 3D + panel integrasi MATLAB di halaman Demo (bisa tanpa login; pelanggaran disimpan di browser, atau ke server bila sudah login) |
+| `js/model3d.js` | Model 3D unit NearZero di halaman Demo |
 | `api/` | Fungsi Vercel: `login`, `log`, `level`, `booking`, `health` (file berawalan `_` bukan rute) |
 | `matlab/` | Model `.slx` asli dan skrip MATLAB untuk membaca `/api/level` |
 | `models/my_model.onnx` | Model deteksi pelat |
-| `vendor/` | onnxruntime-web 1.31.1 dan tesseract.js 7.0.0, disimpan sendiri (bukan CDN) |
+| `vendor/` | onnxruntime-web 1.31.1, tesseract.js 7.0.0, three.js 0.160.0, disimpan sendiri (bukan CDN, karena header COOP/COEP menolak berkas dari domain lain) |
 | `tests/` | Uji unit Node (`npm test`) |
 | `scripts/dev-server.mjs` | Peniru Vercel untuk uji lokal |
 
@@ -68,10 +72,12 @@ Tanpa `DATABASE_URL`, login tetap jalan dan log disimpan di browser saja.
 | OCR pelat | 4 foto validasi laporan + 8 pelat sintetis miring/gelap | 12/12 terbaca tepat |
 | OCR pelat, citra rusak | 48 variasi (buram, derau, JPEG 30, redup, kecil, resolusi rendah) | 41/48 tepat; foto laporan saja 19/24 |
 | Ujung ke ujung | Chrome tanpa layar: simulasi dan kamera palsu berisi foto pelat → deteksi → sirine otomatis → pelanggaran + OCR → Postgres → `/api/level` → halaman Simulink | semua lulus, tanpa galat konsol |
+| Game 3D | skenario motor mogok di rel, mode cepat: level 1 → 3, pelanggaran tercatat (lokal tanpa login, Postgres setelah login) | lulus |
+| Tampilan HP | lebar 390 px, semua halaman | tidak ada geser ke samping |
 | API | login salah/benar, token palsu, masukan berbahaya, batas, hapus log | sesuai harapan |
 
 Belum diuji: skrip MATLAB di MATLAB sungguhan (tidak ada lisensi di lingkungan pengerjaan), dan pelat kendaraan sungguhan.
 
 ## Lisensi pihak ketiga
 
-onnxruntime-web (MIT, Microsoft), tesseract.js dan data bahasa `eng` (Apache-2.0), Archivo dan JetBrains Mono (SIL Open Font License 1.1).
+onnxruntime-web (MIT, Microsoft), tesseract.js dan data bahasa `eng` (Apache-2.0), three.js (MIT), Poppins (SIL Open Font License 1.1).
