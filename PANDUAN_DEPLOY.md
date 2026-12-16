@@ -50,16 +50,17 @@ npx vercel@latest install neon   # buat database Neon dan sambungkan ke proyek (
 npx vercel@latest --prod         # deploy produksi
 ```
 
-Lalu periksa `/api/health` seperti langkah 6 di atas. Untuk memindahkan proyek ini ke GitHub nanti, buat repo baru, push folder ini, dan sambungkan di **Settings → Git** proyek Vercel.
+Lalu periksa `/api/health` seperti langkah 6 di atas. Proyek ini sekarang ada di GitHub `nearzero-monitoring-id`; setiap push ke cabang `main` otomatis di-deploy ulang oleh Vercel.
 
 ---
 
 ## Memakai di laptop dan HP
 
-- Alamat Vercel selalu HTTPS, jadi kamera boleh dipakai di laptop maupun HP. Di HP, ruang kontrol memakai kamera belakang; tombol balik kamera ada di samping tombol Kamera.
-- Di HP, menu pindah ke bilah bawah (Dasbor, Kontrol, Log, Simulink, Lainnya). Situs bisa dipasang ke layar utama lewat menu browser **Add to Home Screen**.
+- Alamat Vercel selalu HTTPS, jadi kamera boleh dipakai di laptop maupun HP. Di HP, ruang kontrol memakai kamera belakang; tombol **Ganti kamera** muncul setelah kamera terbuka.
+- Di HP, menu ada di bawah logo dan bisa digeser ke samping. Situs bisa dipasang ke layar utama lewat menu browser **Add to Home Screen**.
+- Halaman **Demo** (game motor 3D dan model 3D alat) dan **Simulink** bisa dibuka tanpa login. Di HP, game dikendalikan dengan tombol panah di layar.
 - Pertama kali membuka kamera, model deteksi (10,7 MB) dan mesin ONNX (14,8 MB) diunduh sekali lalu disimpan cache browser. Di jaringan seluler, buka sekali lewat Wi-Fi sebelum demo.
-- Uji cepat tanpa kamera: **Ruang kontrol → Mode cepat → Tambah pelat → Mulai sirine**. Pelanggaran tercatat sekitar 5 detik kemudian dan muncul di Log, Dasbor, dan halaman Simulink (sumber "Log server").
+- Uji cepat tanpa kamera: **Ruang Kontrol → Mode cepat → Tambah plat simulasi → Mulai sirine**. Pelanggaran tercatat sekitar 5 detik kemudian dan muncul di Log & Bukti, Dashboard, dan halaman Simulink (sumber "Log server").
 
 ## Menyambungkan MATLAB
 

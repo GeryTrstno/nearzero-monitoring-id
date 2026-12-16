@@ -51,7 +51,7 @@
   NZ.setTheme = function (t) {
     document.documentElement.setAttribute("data-theme", t);
     NZ.ls.set("nz_theme", t);
-    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.setAttribute("content", t === "dark" ? "#0E1012" : "#EFECE4"); });
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.setAttribute("content", t === "dark" ? "#1F1411" : "#F28C28"); });
   };
   NZ.lang = NZ.ls.get("nz_lang", "id") === "en" ? "en" : "id";
   NZ.setLang = function (l) { NZ.lang = l; NZ.ls.set("nz_lang", l); document.documentElement.lang = l; };
