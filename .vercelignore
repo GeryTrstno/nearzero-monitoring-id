@@ -1,0 +1,10 @@
+# Tidak ikut diunggah ke Vercel (tidak dibutuhkan situs, dan tidak boleh bisa diunduh publik)
+scripts
+tests
+docs
+node_modules
+.env*
+*.zip
+.DS_Store
+/README.md
+/PANDUAN_DEPLOY.md
